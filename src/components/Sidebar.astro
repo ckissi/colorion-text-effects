@@ -1,4 +1,6 @@
 ---
+import { pipette } from '../data/pipette';
+
 // Cross-promo: the other tools in the Colorion network, surfaced in the header
 // dropdown. `?ref=` attributes the referral back to this site.
 const REF = 'text-effects.colorion.co';
@@ -12,6 +14,7 @@ const colorionLinks: { label: string; href: string; icon: string; noRef?: boolea
     noRef: true,
     event: 'Iconbar+click',
   },
+  { ...pipette, noRef: true },
   {
     label: 'Motion effects',
     href: 'https://kinetics.colorion.co',

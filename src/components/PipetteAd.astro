@@ -1,0 +1,40 @@
+---
+// House ad for Pipette: a loupe samples four swatches and copies each in another format.
+import { pipette } from '../data/pipette';
+
+// One per swatch, in order. The colours are repeated in the pipette-color keyframes.
+const picks = ['#F2603E', 'rgb(20 184 166)', 'hsl(252 96% 67%)', 'oklch(75% 0.173 354)'];
+---
+
+<aside class="cell ad-cell pipette-cell" aria-label="Sponsored: Pipette">
+  <span class="cell-index mono">Ad</span>
+  <div class="stage" aria-hidden="true">
+    <div class="pipette-demo">
+      <div class="pipette-readout">
+        <span class="pipette-dot"></span>
+        <span class="pipette-values">{picks.map((value) => <span>{value}</span>)}</span>
+        <span class="pipette-check">✓</span>
+      </div>
+      <div class="pipette-swatches">
+        {picks.map((color) => <span style={`background: ${color}`} />)}
+        <div class="pipette-cursor">
+          <span class="pipette-ring"></span>
+          <span class="pipette-loupe"></span>
+          <svg viewBox="0 0 24 24" set:html={pipette.icon} />
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3>
+    <a
+      class={`cell-link plausible-event-name=${pipette.event}`}
+      href={pipette.href}
+      target="_blank"
+      rel="noopener sponsored"
+    >
+      {pipette.label}
+      <span class="cell-keyword">Pick any color on screen. Copy it as HEX, RGB, HSL or OKLCH.</span>
+    </a>
+  </h3>
+  <span class="ad-cta mono" aria-hidden="true">Try free for 7 days →</span>
+</aside>

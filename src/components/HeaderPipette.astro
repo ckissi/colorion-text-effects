@@ -1,0 +1,17 @@
+---
+// Pipette promo link in the header status bar. Shrinks to its icon, then hides,
+// as the header runs out of room (see global.css).
+import { pipette } from '../data/pipette';
+---
+
+<a
+  class={`header-promo header-pipette mono plausible-event-name=${pipette.event}`}
+  href={pipette.href}
+  target="_blank"
+  rel="noopener sponsored"
+  aria-label={pipette.label}
+  title={pipette.label}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={pipette.icon} />
+  <span class="header-pipette-label">{pipette.label} <span aria-hidden="true">→</span></span>
+</a>

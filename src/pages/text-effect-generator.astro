@@ -4,6 +4,7 @@ import EffectCard from '../components/EffectCard.astro';
 import Sidebar from '../components/Sidebar.astro';
 import SponsorMarquee from '../components/SponsorMarquee.astro';
 import HeaderIconbar from '../components/HeaderIconbar.astro';
+import HeaderPipette from '../components/HeaderPipette.astro';
 import { effects, perLetter, usesDataText } from '../data/effects';
 import { categories, categoryOrder, categoryPath } from '../data/seo';
 
@@ -55,6 +56,7 @@ const schema = [
         <span aria-current="page">Text effect generator</span>
       </nav>
       <div class="header-status mono">
+        <HeaderPipette />
         <HeaderIconbar />
         <span class="pulse-dot"></span>
         {n} effects · MIT

@@ -294,7 +294,9 @@ body {
     align-items: center;
     padding-left: calc(var(--base) * 2);
     padding-right: calc(var(--base) * 2);
-    overflow: hidden;
+    /* still scrollable on short screens; a visible scrollbar would not fit the rail */
+    overflow-x: hidden;
+    scrollbar-width: none;
   }
 
   html.sidebar-collapsed .site-sidebar + .page-shell {
@@ -6302,4 +6304,162 @@ h1 em {
 .header-promo:focus-visible {
   background: color-mix(in srgb, var(--primary) 12%, transparent);
   border-color: var(--primary);
+}
+
+/* ---------- Pipette house ad (home grid card) ----------
+   One 8s timeline with four 2s stops. The base styles are the first stop, which
+   is also the still frame shown under reduced motion. */
+.pipette-cell { padding-top: 35px; } /* keep the readout clear of the Ad label */
+.pipette-cell .stage { justify-content: center; }
+.pipette-demo {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  color: #F2603E; /* the sampled colour, read by children as currentColor */
+  animation: pipette-color 8s step-end infinite;
+}
+.pipette-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 212px; /* same as the swatch row */
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 5%, var(--surface));
+  font: 600 11px/1 "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+}
+.pipette-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pipette-values { flex: 1; display: grid; color: var(--text-primary); white-space: nowrap; }
+.pipette-values span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: pipette-value 8s step-end infinite;
+}
+.pipette-values span:nth-child(1) { opacity: 1; }
+.pipette-values span:nth-child(2) { animation-delay: -6s; }
+.pipette-values span:nth-child(3) { animation-delay: -4s; }
+.pipette-values span:nth-child(4) { animation-delay: -2s; }
+.pipette-check { animation: pipette-check 2s ease-out infinite; }
+.pipette-swatches { position: relative; display: flex; gap: 12px; }
+.pipette-swatches > span { width: 44px; height: 44px; border-radius: 10px; }
+.pipette-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  animation: pipette-travel 8s cubic-bezier(.65,0,.35,1) infinite;
+}
+.pipette-ring,
+.pipette-loupe {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+.pipette-ring {
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: pipette-ring 2s ease-out infinite;
+}
+.pipette-loupe {
+  border: 3px solid var(--text-primary);
+  background-color: currentColor;
+  /* pixel grid */
+  background-image:
+    linear-gradient(rgb(0 0 0 / .22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / .22) 1px, transparent 1px);
+  background-size: 9px 9px;
+  background-position: center;
+  animation: pipette-press 2s ease-out infinite;
+}
+.pipette-cursor svg {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 30px;
+  height: 30px;
+  fill: var(--surface);
+  stroke: var(--text-primary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 0 100%;
+  animation: pipette-dip 2s ease-in-out infinite;
+}
+@keyframes pipette-color {
+  0%, 100% { color: #F2603E; }
+  25% { color: #14B8A6; }
+  50% { color: #7C5CFC; }
+  75% { color: #FF7AB6; }
+}
+@keyframes pipette-value {
+  0% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+@keyframes pipette-travel {
+  0%, 18% { transform: translateX(0); }
+  25%, 43% { transform: translateX(56px); }
+  50%, 68% { transform: translateX(112px); }
+  75%, 93% { transform: translateX(168px); }
+  100% { transform: translateX(0); }
+}
+@keyframes pipette-press {
+  0%, 24%, 100% { transform: scale(1); }
+  8% { transform: scale(.82); }
+}
+@keyframes pipette-ring {
+  0% { opacity: .9; transform: scale(1); }
+  36%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes pipette-dip {
+  0%, 24%, 72% { transform: rotate(0deg); }
+  86% { transform: translate(3px, -5px) rotate(14deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pipette-check {
+  0% { opacity: 0; transform: scale(.4); }
+  14%, 78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+/* The global rule only shortens animations; negative delays need them off. */
+@media (prefers-reduced-motion: reduce) {
+  .pipette-demo,
+  .pipette-demo * { animation: none !important; }
+}
+
+/* ---------- Pipette header link ----------
+   Sized by the header's own width, which changes with the sidebar and sponsor
+   rail. Breadcrumb headers need more room before the link fits. */
+.site-header { container: site-header / inline-size; }
+.header-pipette { display: none; margin-right: 0; white-space: nowrap; }
+.header-pipette-label { display: none; }
+/* Breakpoints = longest header content of that page type, plus the link. */
+/* home */
+@container site-header (min-width: 410px) {
+  .site-header:not(.effect-header) .header-pipette { display: inline-flex; }
+}
+@container site-header (min-width: 555px) {
+  .site-header:not(.effect-header) .header-pipette-label { display: inline; }
+}
+/* category pages and the generator */
+@container site-header (min-width: 815px) {
+  .effect-header:not(:has(.esc-hint)) .header-pipette { display: inline-flex; }
+}
+@container site-header (min-width: 960px) {
+  .effect-header:not(:has(.esc-hint)) .header-pipette-label { display: inline; }
+}
+/* effect pages, which also carry the Esc hint */
+@container site-header (min-width: 960px) {
+  .effect-header .header-pipette { display: inline-flex; }
+}
+@container site-header (min-width: 1105px) {
+  .effect-header .header-pipette-label { display: inline; }
 }
