@@ -52,9 +52,11 @@ const jsonLd = {
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
 
-    <!-- Decide enhancement and saved sidebar geometry before the first paint. -->
+    <!-- Decide enhancement, Mac-only links and saved sidebar geometry before the first paint. -->
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Reveals .mac-only promos. iPadOS also reports MacIntel, but has a touch screen.
+      if (/^Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2) document.documentElement.classList.add('is-mac');
       try {
         document.documentElement.classList.toggle('sidebar-collapsed', localStorage.getItem('colorion-sidebar-collapsed') === '1');
       } catch {}
