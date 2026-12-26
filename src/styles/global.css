@@ -5558,6 +5558,9 @@ h1 em {
   .header-status {
     display: none;
   }
+
+  /* Without sponsors the home header has nothing to show at this size. */
+  body:not(.has-sponsors) .site-header:not(.effect-header) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
