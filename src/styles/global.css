@@ -6223,10 +6223,10 @@ h1 em {
   .sponsor-marquee-track { animation: none; }
 }
 
-/* ---------- Mac-only promos ----------
-   Hidden unless the head script in Layout.astro detects a Mac. !important beats
+/* ---------- Apple-only promos ----------
+   Hidden unless the head script in Layout.astro detects a Mac, iPhone or iPad. !important beats
    the container-query rules that show the Pipette header link. */
-html:not(.is-mac) .mac-only { display: none !important; }
+html:not(.is-apple) .apple-only { display: none !important; }
 
 /* ---------- Iconbar house ad (home grid card) ---------- */
 .ad-cell .cell-index { letter-spacing: .18em; text-transform: uppercase; }
